@@ -1,0 +1,270 @@
+{
+  "seed": 17,
+  "maxGradientError": 1.9870149969847262e-10,
+  "results": [
+    {
+      "n": 3,
+      "target": "both",
+      "direction": "minimize",
+      "start": 0.1102301151666422,
+      "final": 1.61494492405495e-9,
+      "iterations": 3,
+      "evaluations": 4,
+      "gradientNorm": 2.0590287622912944e-9,
+      "reason": "Stationary point reached"
+    },
+    {
+      "n": 3,
+      "target": "both",
+      "direction": "maximize",
+      "start": 0.27035837837241317,
+      "final": 0.9428090415819771,
+      "iterations": 70,
+      "evaluations": 278,
+      "gradientNorm": 0.9262683150530517,
+      "reason": "Line search stalled (alignment may be nonsmooth)"
+    },
+    {
+      "n": 3,
+      "target": "a",
+      "direction": "minimize",
+      "start": 0.15773910030416885,
+      "final": 9.427485652625143e-9,
+      "iterations": 5,
+      "evaluations": 6,
+      "gradientNorm": 9.859316208643735e-9,
+      "reason": "Stationary point reached"
+    },
+    {
+      "n": 3,
+      "target": "a",
+      "direction": "maximize",
+      "start": 0.06837928485767818,
+      "final": 0.35564731315585585,
+      "iterations": 37,
+      "evaluations": 195,
+      "gradientNorm": 0.4057857481169265,
+      "reason": "Line search stalled (alignment may be nonsmooth)"
+    },
+    {
+      "n": 3,
+      "target": "b",
+      "direction": "minimize",
+      "start": 0.3503001528081037,
+      "final": 5.294781930696183e-8,
+      "iterations": 6,
+      "evaluations": 7,
+      "gradientNorm": 3.893084658249668e-8,
+      "reason": "Stationary point reached"
+    },
+    {
+      "n": 3,
+      "target": "b",
+      "direction": "maximize",
+      "start": 0.06574820616473645,
+      "final": 0.5193143122262738,
+      "iterations": 35,
+      "evaluations": 190,
+      "gradientNorm": 0.22189191240005388,
+      "reason": "Line search stalled (alignment may be nonsmooth)"
+    },
+    {
+      "n": 5,
+      "target": "both",
+      "direction": "minimize",
+      "start": 0.9027256421553737,
+      "final": 9.845184632968417e-8,
+      "iterations": 11,
+      "evaluations": 12,
+      "gradientNorm": 8.427826499504424e-8,
+      "reason": "Stationary point reached"
+    },
+    {
+      "n": 5,
+      "target": "both",
+      "direction": "maximize",
+      "start": 0.7747406548686238,
+      "final": 1.5997526627055987,
+      "iterations": 500,
+      "evaluations": 1068,
+      "gradientNorm": 1.6526035533386962,
+      "reason": "Iteration limit reached"
+    },
+    {
+      "n": 5,
+      "target": "a",
+      "direction": "minimize",
+      "start": 0.5798114184164839,
+      "final": 5.659343208691047e-9,
+      "iterations": 12,
+      "evaluations": 13,
+      "gradientNorm": 3.9134508351771805e-9,
+      "reason": "Stationary point reached"
+    },
+    {
+      "n": 5,
+      "target": "a",
+      "direction": "maximize",
+      "start": 0.580831063837611,
+      "final": 0.7898640359432851,
+      "iterations": 135,
+      "evaluations": 377,
+      "gradientNorm": 0.2804053302740799,
+      "reason": "Line search stalled (alignment may be nonsmooth)"
+    },
+    {
+      "n": 5,
+      "target": "b",
+      "direction": "minimize",
+      "start": 0.9053799478523485,
+      "final": 9.795226252393707e-10,
+      "iterations": 15,
+      "evaluations": 16,
+      "gradientNorm": 7.672476665895939e-10,
+      "reason": "Stationary point reached"
+    },
+    {
+      "n": 5,
+      "target": "b",
+      "direction": "maximize",
+      "start": 0.5821218653959199,
+      "final": 0.9171816037583471,
+      "iterations": 144,
+      "evaluations": 489,
+      "gradientNorm": 0.6480072332895566,
+      "reason": "Line search stalled (alignment may be nonsmooth)"
+    },
+    {
+      "n": 8,
+      "target": "both",
+      "direction": "minimize",
+      "start": 0.9325454920850704,
+      "final": 5.067770764262715e-8,
+      "iterations": 23,
+      "evaluations": 24,
+      "gradientNorm": 5.095727725098269e-8,
+      "reason": "Stationary point reached"
+    },
+    {
+      "n": 8,
+      "target": "both",
+      "direction": "maximize",
+      "start": 1.3180553905344334,
+      "final": 2.547941174372132,
+      "iterations": 500,
+      "evaluations": 949,
+      "gradientNorm": 3.449940566981967,
+      "reason": "Iteration limit reached"
+    },
+    {
+      "n": 8,
+      "target": "a",
+      "direction": "minimize",
+      "start": 0.8601113861166532,
+      "final": 1.1237140091127978e-7,
+      "iterations": 30,
+      "evaluations": 31,
+      "gradientNorm": 5.294635260060046e-8,
+      "reason": "Stationary point reached"
+    },
+    {
+      "n": 8,
+      "target": "a",
+      "direction": "maximize",
+      "start": 0.8126751732398461,
+      "final": 1.2056582307803179,
+      "iterations": 96,
+      "evaluations": 378,
+      "gradientNorm": 0.8995555282698469,
+      "reason": "Line search stalled (alignment may be nonsmooth)"
+    },
+    {
+      "n": 8,
+      "target": "b",
+      "direction": "minimize",
+      "start": 1.0068871823040018,
+      "final": 1.6287500445543926e-7,
+      "iterations": 25,
+      "evaluations": 27,
+      "gradientNorm": 9.230676629250956e-8,
+      "reason": "Stationary point reached"
+    },
+    {
+      "n": 8,
+      "target": "b",
+      "direction": "maximize",
+      "start": 1.140834698826109,
+      "final": 1.7601545818548139,
+      "iterations": 79,
+      "evaluations": 238,
+      "gradientNorm": 0.2474346572048596,
+      "reason": "Line search stalled (alignment may be nonsmooth)"
+    },
+    {
+      "n": 16,
+      "target": "both",
+      "direction": "minimize",
+      "start": 1.298723556093211,
+      "final": 6.089533763709898e-8,
+      "iterations": 54,
+      "evaluations": 58,
+      "gradientNorm": 2.719461400279475e-8,
+      "reason": "Stationary point reached"
+    },
+    {
+      "n": 16,
+      "target": "both",
+      "direction": "maximize",
+      "start": 1.3910969500700254,
+      "final": 5.099713019955507,
+      "iterations": 500,
+      "evaluations": 1123,
+      "gradientNorm": 8.85297759698134,
+      "reason": "Iteration limit reached"
+    },
+    {
+      "n": 16,
+      "target": "a",
+      "direction": "minimize",
+      "start": 1.1168952366822225,
+      "final": 3.132794296844516e-7,
+      "iterations": 100,
+      "evaluations": 109,
+      "gradientNorm": 9.4238383062337e-8,
+      "reason": "Stationary point reached"
+    },
+    {
+      "n": 16,
+      "target": "a",
+      "direction": "maximize",
+      "start": 1.3602861181188017,
+      "final": 2.652341576817811,
+      "iterations": 251,
+      "evaluations": 538,
+      "gradientNorm": 2.990471381154666,
+      "reason": "Line search stalled (alignment may be nonsmooth)"
+    },
+    {
+      "n": 16,
+      "target": "b",
+      "direction": "minimize",
+      "start": 1.291284491979246,
+      "final": 1.9637466488476065e-7,
+      "iterations": 75,
+      "evaluations": 80,
+      "gradientNorm": 7.548247369208804e-8,
+      "reason": "Stationary point reached"
+    },
+    {
+      "n": 16,
+      "target": "b",
+      "direction": "maximize",
+      "start": 2.3420717041315666,
+      "final": 3.45186383943166,
+      "iterations": 315,
+      "evaluations": 697,
+      "gradientNorm": 6.090625275648358,
+      "reason": "Line search stalled (alignment may be nonsmooth)"
+    }
+  ]
+}
