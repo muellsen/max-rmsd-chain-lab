@@ -21,3 +21,5 @@ Run `node test.mjs` for numerical checks. `node test.mjs --report` reproduces th
 ## Hosting
 
 GitHub Pages serves the root of the main branch. No GitHub Actions workflow files are included. This repository contains the standalone game, tests, and numerical validation report.
+
+Reveal reference shapes optionally displays the V44 reference pair and its directly measured RMSD without changing the current trial. Rounded even-chain coordinates are corrected to restore zero moment; tests check unit bonds and agreement with all targets for 2–16 beads to 1e-9. Imported certificate results are not newly rerun certificates.

@@ -1,3 +1,4 @@
+import {referencePair} from './reveal.js';
 import {LocalOptimizer} from './optimizer.js';
 import {RecordHistory} from './history.js';
 import {add,sub,mul,dot,cross,norm,unit,center,align,rotateBetween,randomChain,moveBead,referenceChain,bestKnown,validSavedPair} from './math.js';
@@ -6,7 +7,7 @@ let n=12,chains=[center(randomChain(n)),center(randomChain(n))],history=[],yaw=.
 const clone=()=>chains.map(c=>c.map(p=>p.slice()));
 function remember(){trajectory.beginMove();history.push(clone());if(history.length>60)history.shift();$('undo').disabled=false;}
 function basis(){let right=[Math.cos(yaw),0,-Math.sin(yaw)],up=[Math.sin(yaw)*Math.sin(pitch),Math.cos(pitch),Math.cos(yaw)*Math.sin(pitch)],depth=cross(right,up);return {right,up,depth};}
-function loadBest(){referenceAllowed=true;bestPair=null;bestScore=-Infinity;trajectory=new RecordHistory();history=[];$('undo').disabled=true;}
+function loadBest(){$('referencePreview').hidden=true;$('reveal').textContent='Reveal reference shapes';$('reveal').setAttribute('aria-expanded','false');referenceAllowed=true;bestPair=null;bestScore=-Infinity;trajectory=new RecordHistory();history=[];$('undo').disabled=true;}
 
 function saveBest(){if(fit.rmsd>bestScore+1e-10){bestScore=fit.rmsd;bestPair=clone();}$('bestScore').textContent=bestScore.toFixed(3);$('restoreBest').disabled=!bestPair;}
 function showBound(){document.querySelector('.bound-row').hidden=!referenceAllowed;if(!referenceAllowed)return;let record=bestKnown(n),recordValue=record.value??0;if(bestScore>recordValue+1e-8){$('bound').textContent=bestScore.toFixed(6);$('boundKind').textContent='Best known · your result';$('boundNote').textContent='Your best pair exceeds the stored research reference';}else{$('bound').textContent=record.value===null?'—':record.value.toFixed(6);$('boundKind').textContent=record.kind;$('boundNote').textContent=record.source;}$('boundNote').title=$('boundNote').textContent;}
@@ -48,3 +49,11 @@ async function optimize(direction){if(optimizing)return;optimizing=true;stopOpti
 $('minimize').onclick=()=>optimize('minimize');$('maximize').onclick=()=>optimize('maximize');$('stopOptimize').onclick=()=>{stopOptimization=true;};
 loadBest();
 new ResizeObserver(()=>{if(fit)draw();}).observe(document.querySelector('.workspace'));refresh();
+
+$('reveal').onclick=()=>{
+ let panel=$('referencePreview'),show=panel.hidden;panel.hidden=!show;$('reveal').textContent=show?'Hide reference shapes':'Reveal reference shapes';$('reveal').setAttribute('aria-expanded',String(show));
+ if(!show)return;
+ let pair=referencePair(n),score=align(...pair).rmsd,max=Math.max(1,...pair.flat().flat().map(Math.abs)),scale=100/max;
+ const shape=(c,offset,color)=>`<polyline points="${c.map(p=>`${offset+p[0]*scale},${125-p[1]*scale}`).join(' ')}" fill="none" stroke="${color}" stroke-width="3"/>`;
+ panel.innerHTML=`<p>Reference pair · ${n} beads · measured RMSD ${score.toFixed(9)} · stored target ${bestKnown(n).value.toFixed(9)}</p><svg viewBox="0 0 640 250" role="img" aria-label="Reference rod and folded partner">${shape(pair[0],160,colors[0])}${shape(pair[1],480,colors[1])}</svg><p>Unit bonds; numerical coordinates of the V44 reference. This preview does not change your trial.</p>`;
+};

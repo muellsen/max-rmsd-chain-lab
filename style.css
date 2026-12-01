@@ -13,3 +13,5 @@
 @media(min-width:851px) and (max-width:1099px){.game-top{grid-template-columns:1fr}.game-top .simple-intro h1{max-width:none;white-space:nowrap;font-size:clamp(28px,3.8vw,40px)}.progress-panel{max-width:520px;justify-self:end;width:100%}}
 
 [hidden]{display:none!important}.optimizer-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:16px}.optimizer-controls span{font-size:13px;color:var(--muted)}
+
+.reveal-controls{margin:0 0 16px}.reveal-controls svg{width:100%;max-width:640px;height:auto}.reveal-controls p{color:#a5b6c8;font-size:14px}#referencePreview{padding:12px;background:#172435;border-radius:12px;margin-top:8px}

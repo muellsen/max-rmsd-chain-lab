@@ -1,3 +1,4 @@
+import {referencePair} from './reveal.js';
 import {LocalOptimizer,BondObjective} from './optimizer.js';
 import {RecordHistory} from './history.js';
 import assert from 'node:assert/strict';
@@ -51,3 +52,6 @@ for(let n of [3,5,8,16])for(let target of ['both','a','b'])for(let direction of 
 console.log('PASS: analytic gradients checked by central differences; maximum relative/scaled error',maxGradientError);
 console.log('PASS: 24 deterministic optimization runs; all minimizations reach RMSD < 1e-5; selected fixed chains unchanged exactly.');
 if(process.argv.includes('--report')){let fs=await import('node:fs');fs.writeFileSync(new URL('./optimizer-validation.json',import.meta.url),JSON.stringify({seed:17,maxGradientError,results},null,2)+'\n');}
+
+for(let n=2;n<=16;n++){let pair=referencePair(n);assert.ok(validSavedPair(pair,n));close(align(...pair).rmsd,bestKnown(n).value,1e-9);}
+console.log('PASS: revealed reference pairs attain every displayed target for N=2–16 within 1e-9.');
