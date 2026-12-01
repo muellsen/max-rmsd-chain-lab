@@ -42,7 +42,7 @@ $('length').onchange=()=>{n=+$('length').value;loadBest();history=[];$('undo').d
 $('resetView').onclick=()=>{yaw=.45;pitch=-.28;zoom=1;draw();};
 $('restoreBest').onclick=()=>{if(!bestPair)return;remember();chains=bestPair.map(c=>c.map(p=>p.slice()));refresh();};
 for(let i=0;i<2;i++)$('shape'+i).onchange=e=>{let kind=e.target.value;if(!kind||optimizing)return;referenceAllowed=false;remember();chains[i]=referenceChain(kind,n);e.target.value='';zoom=1;refresh();};
-async function optimize(direction){if(optimizing)return;optimizing=true;stopOptimization=false;remember();const search=new LocalOptimizer(chains,direction,$('optimizeTarget').value);let controls=[...document.querySelectorAll('.toolbar button,.toolbar select,.shape-picker select,#minimize,#maximize,#optimizeTarget')];controls.forEach(e=>e.disabled=true);$('stopOptimize').hidden=false;let recorded=false;
+async function optimize(direction){if(optimizing)return;optimizing=true;stopOptimization=false;remember();const search=new LocalOptimizer(chains,direction,$('optimizeTarget').value);let controls=[...document.querySelectorAll('.toolbar button,.toolbar select,.shape-picker select,#minimize,#maximize,#optimizeTarget,#loadReference')];controls.forEach(e=>e.disabled=true);$('stopOptimize').hidden=false;let recorded=false;
  try{while(!search.done&&!stopOptimization){let accepted=false;for(let i=0;i<3&&!search.done;i++)accepted=search.tick()||accepted;if(accepted){if(recorded)trajectory.beginMove();recorded=true;chains=search.pair.map(c=>c.map(p=>p.slice()));refresh();} $('optimizerStatus').textContent=`${direction==='maximize'?'Maximizing':'Minimizing'} · ${search.iterations} L-BFGS iterations · RMSD ${search.score.toFixed(5)}`;await new Promise(resolve=>setTimeout(resolve,0));}
  $('optimizerStatus').textContent=`${stopOptimization?'Stopped':search.reason} · RMSD ${search.score.toFixed(5)} · no global-optimum guarantee`;
  }finally{refresh();optimizing=false;controls.forEach(e=>e.disabled=false);$('undo').disabled=!history.length;$('stopOptimize').hidden=true;}}
@@ -55,5 +55,7 @@ $('reveal').onclick=()=>{
  if(!show)return;
  let pair=referencePair(n),score=align(...pair).rmsd,max=Math.max(1,...pair.flat().flat().map(Math.abs)),scale=100/max;
  const shape=(c,offset,color)=>`<polyline points="${c.map(p=>`${offset+p[0]*scale},${125-p[1]*scale}`).join(' ')}" fill="none" stroke="${color}" stroke-width="3"/>`;
- panel.innerHTML=`<p>Reference pair · ${n} beads · measured RMSD ${score.toFixed(9)} · stored target ${bestKnown(n).value.toFixed(9)}</p><svg viewBox="0 0 640 250" role="img" aria-label="Reference rod and folded partner">${shape(pair[0],160,colors[0])}${shape(pair[1],480,colors[1])}</svg><p>Unit bonds; numerical coordinates of the V44 reference. This preview does not change your trial.</p>`;
+ panel.innerHTML=`<p>Reference pair · ${n} beads · measured RMSD ${score.toFixed(9)} · stored target ${bestKnown(n).value.toFixed(9)}</p><svg viewBox="0 0 640 250" role="img" aria-label="Reference rod and folded partner">${shape(pair[0],160,colors[0])}${shape(pair[1],480,colors[1])}</svg><p>Unit bonds; numerical coordinates of the V44 reference. This preview does not change your trial.</p><button id="loadReference">Load into A and B</button>`;
+ $('loadReference').disabled=optimizing;
+ $('loadReference').onclick=()=>{if(optimizing)return;remember();chains=referencePair(n);referenceAllowed=false;zoom=1;refresh();};
 };
